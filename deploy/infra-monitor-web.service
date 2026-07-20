@@ -1,0 +1,21 @@
+[Unit]
+Description=Linux Infrastructure Monitoring Flask Dashboard
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=infra-monitor
+Group=infra-monitor
+WorkingDirectory=/opt/infra-monitor
+EnvironmentFile=/etc/infra-monitor/infra-monitor.env
+ExecStart=/opt/infra-monitor/.venv/bin/infra-monitor-web --config /etc/infra-monitor/monitoring.yaml
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

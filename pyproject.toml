@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68,<82"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "infra-monitor"
+version = "0.1.0"
+description = "Single-host Linux infrastructure monitoring and alerting dashboard"
+requires-python = ">=3.12,<3.13"
+dynamic = ["dependencies"]
+
+[project.scripts]
+infra-monitor-config = "infra_monitor.config_cli:main"
+infra-monitor-agent = "infra_monitor.cli:main"
+infra-monitor-web = "infra_monitor.web.web_cli:main"
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["infra_monitor*"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
+markers = [
+  "integration: tests requiring an explicitly configured external service",
+]

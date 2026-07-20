@@ -1,0 +1,48 @@
+collector:
+  interval_seconds: 60
+  cpu_sample_interval_seconds: 0.5
+  filesystems:
+    - /
+  services:
+    - ssh.service
+    - postgresql.service
+  network_targets:
+    - name: cloudflare_dns
+      host: 1.1.1.1
+      check_type: tcp
+      port: 53
+      timeout_seconds: 2.0
+  include_network_counters: true
+
+thresholds:
+  cpu_usage_percent:
+    warning: 75
+    critical: 90
+  normalized_load_5:
+    warning: 1.0
+    critical: 1.5
+  memory_usage_percent:
+    warning: 80
+    critical: 90
+  swap_usage_percent:
+    warning: 50
+    critical: 75
+  disk_usage_percent:
+    warning: 80
+    critical: 90
+  disk_free_bytes:
+    warning: 10737418240
+    critical: 5368709120
+
+alerting:
+  breach_cycles: 2
+  recovery_cycles: 2
+  hysteresis_percent_points: 5
+  agent_warning_missed_cycles: 2
+  agent_critical_missed_cycles: 3
+
+web:
+  bind_host: 127.0.0.1
+  port: 5000
+  history_default_hours: 24
+  history_max_points: 1000

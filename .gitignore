@@ -1,0 +1,21 @@
+# Local Python environment
+.venv/
+
+# Python-generated files
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local configuration and secrets
+.env
+
+# Runtime output
+*.log
+
+# Editor and operating-system metadata
+.idea/
+.vscode/
+.DS_Store

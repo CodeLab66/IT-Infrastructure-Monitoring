@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linux Infrastructure Monitor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Linux Infrastructure Monitor</h1>
+      <p id="host-context">Loading host information…</p>
+    </div>
+    <div id="agent-state" class="status unknown">Agent: unknown</div>
+  </header>
+
+  <main>
+    <section id="resource-cards" class="cards" aria-label="Current resources">
+      <article><h2>CPU</h2><strong id="cpu-value">—</strong><span id="cpu-state">unknown</span></article>
+      <article><h2>Load / CPU</h2><strong id="load-value">—</strong><span id="load-state">unknown</span></article>
+      <article><h2>Memory</h2><strong id="memory-value">—</strong><span id="memory-state">unknown</span></article>
+      <article><h2>Swap</h2><strong id="swap-value">—</strong><span id="swap-state">unknown</span></article>
+      <article><h2>Uptime</h2><strong id="uptime-value">—</strong><span>informational</span></article>
+    </section>
+
+    <section class="charts">
+      <article><h2>CPU usage history</h2><canvas id="cpu-chart" width="720" height="240"></canvas></article>
+      <article><h2>Memory usage history</h2><canvas id="memory-chart" width="720" height="240"></canvas></article>
+    </section>
+
+    <section class="grid">
+      <article><h2>Filesystems</h2><div id="disk-panel">No data</div></article>
+      <article><h2>Services</h2><div id="service-panel">No data</div></article>
+      <article><h2>Connectivity</h2><div id="network-panel">No data</div></article>
+      <article><h2>Active alerts</h2><div id="alert-panel">No alerts</div></article>
+    </section>
+
+    <section class="details">
+      <h2>Agent and collection details</h2>
+      <pre id="collection-details">Loading…</pre>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='dashboard.js') }}" defer></script>
+</body>
+</html>
